@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MES 知识速查看板</title>
+    <meta name="description" content="MES / POD 相关系统、硬件、故障与解决方案的分类速查看板" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
+
+    <main class="app">
+      <header class="app-header reveal">
+        <p class="tag">MES KNOWLEDGE BASE</p>
+        <h1>MES 知识速查看板</h1>
+        <p class="subtitle">
+          POD / MES 现场沟通术语、系统、硬件、故障与解决方案的分类整理。支持关键词搜索与分类浏览。
+        </p>
+        <div id="stat-strip" class="stat-strip"></div>
+      </header>
+
+      <div class="view-switch reveal delay-1" role="tablist" aria-label="视图切换">
+        <button id="view-terms" class="active" role="tab" aria-selected="true">📚 术语速查</button>
+        <button id="view-playbook" role="tab" aria-selected="false">🚑 问题 → 解决</button>
+        <button id="view-dashboard" role="tab" aria-selected="false">📊 统计仪表板</button>
+        <button id="print-btn" class="ghost-btn">🖨️ 打印 / 导出</button>
+      </div>
+
+      <section class="card reveal delay-1" id="filter-card" aria-label="搜索与筛选">
+        <div class="search-row">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="搜索术语、缩写或问题，例如：扫描不上 / NSNL / OPC"
+            aria-label="搜索"
+          />
+        </div>
+        <div id="cat-tabs" class="cat-tabs" role="tablist" aria-label="分类筛选"></div>
+      </section>
+
+      <section id="content" class="content" aria-live="polite"></section>
+
+      <section id="playbook" class="content" hidden aria-live="polite"></section>
+
+      <!-- 仪表板视图 -->
+      <section id="dashboard" class="dashboard-view" hidden aria-live="polite">
+
+        <!-- 统计卡片行 -->
+        <div class="dash-kpi-row" id="dash-kpis"></div>
+
+        <!-- 圆饼图 + 柱状图 -->
+        <div class="dash-charts-row">
+          <div class="dash-chart-card">
+            <h3 class="dash-chart-title">问题类型分布</h3>
+            <canvas id="pie-chart" width="320" height="320" aria-label="问题类型分布饼图"></canvas>
+            <div id="pie-legend" class="pie-legend"></div>
+          </div>
+          <div class="dash-chart-card">
+            <h3 class="dash-chart-title">各类别问题数量</h3>
+            <canvas id="bar-chart" width="420" height="320" aria-label="各类别问题数量柱状图"></canvas>
+          </div>
+        </div>
+
+        <!-- 趋势折线图 -->
+        <div class="dash-chart-card dash-trend-card">
+          <div class="dash-chart-header">
+            <h3 class="dash-chart-title">问题趋势（近 30 天）</h3>
+            <div class="trend-legend" id="trend-legend"></div>
+          </div>
+          <canvas id="trend-chart" width="900" height="300" aria-label="问题趋势折线图"></canvas>
+        </div>
+
+        <!-- 解决率排行 -->
+        <div class="dash-chart-card">
+          <h3 class="dash-chart-title">各类别解决率</h3>
+          <div id="resolve-bars" class="resolve-bars"></div>
+        </div>
+
+      </section>
+
+      <p id="empty" class="empty" hidden>没有匹配的结果，试试其它关键词。</p>
+
+      <footer class="page-foot reveal">
+        <span id="foot-updated"></span>
+        <span>数据来源：MES_Related.txt</span>
+      </footer>
+    </main>
+
+    <template id="group-template">
+      <section class="group">
+        <div class="group-head">
+          <span class="group-icon"></span>
+          <div class="group-title-wrap">
+            <h2 class="group-title"></h2>
+            <p class="group-en"></p>
+          </div>
+          <span class="group-count"></span>
+        </div>
+        <p class="group-summary"></p>
+        <div class="term-grid"></div>
+      </section>
+    </template>
+
+    <template id="term-template">
+      <article class="term-card">
+        <div class="term-top">
+          <h3 class="term-name"></h3>
+          <span class="term-en"></span>
+        </div>
+        <p class="term-desc"></p>
+      </article>
+    </template>
+
+    <template id="playbook-template">
+      <article class="pb-card">
+        <div class="pb-head">
+          <span class="pb-badge">问题</span>
+          <h3 class="pb-issue"></h3>
+        </div>
+        <p class="pb-cause"></p>
+        <p class="pb-label">建议排查 / 解决顺序：</p>
+        <ol class="pb-actions"></ol>
+      </article>
+    </template>
+
+    <script src="./data.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
